@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Python Apps"
+  short_description: "Python service structure and defaults."
+  default_prompt: "Use $build-python-apps to build or modify this Python service."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build My Apps"
+  short_description: "General app-building defaults."
+  default_prompt: "Use $build-my-apps to build or modify this app with my defaults."

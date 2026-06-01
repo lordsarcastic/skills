@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Django Apps"
+  short_description: "Django and DRF service defaults."
+  default_prompt: "Use $build-django-apps to build or modify this Django service."

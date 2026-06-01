@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Rust Apps"
+  short_description: "Rust backend structure and defaults."
+  default_prompt: "Use $build-rust-apps to build or modify this Rust backend."
