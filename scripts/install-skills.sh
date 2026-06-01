@@ -2,14 +2,41 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-default_dest="${CODEX_HOME:-$HOME/.codex}/skills"
+codex_dest="${CODEX_HOME:-$HOME/.codex}/skills"
+claude_dest="$HOME/.claude/skills"
 
-printf 'Codex skills installer\n'
+printf 'AI assistant instruction installer\n'
+printf 'Best supported target: Codex skills\n'
 printf 'Repository: %s\n\n' "$repo_root"
-printf 'Install destination [%s]: ' "$default_dest"
-read -r destination
 
-destination="${destination:-$default_dest}"
+printf 'Choose an install destination:\n'
+printf '  1) Codex skills [%s] (recommended)\n' "$codex_dest"
+printf '  2) Claude/custom instructions [%s] (manual integration may still be needed)\n' "$claude_dest"
+printf '  3) Custom path\n'
+printf '\nSelection [1]: '
+read -r selection
+
+case "${selection:-1}" in
+  1)
+    destination="$codex_dest"
+    ;;
+  2)
+    destination="$claude_dest"
+    ;;
+  3)
+    printf 'Install destination: '
+    read -r destination
+    if [ -z "$destination" ]; then
+      printf 'A custom destination is required.\n' >&2
+      exit 1
+    fi
+    ;;
+  *)
+    printf 'Invalid selection: %s\n' "$selection" >&2
+    exit 1
+    ;;
+esac
+
 destination="${destination/#\~/$HOME}"
 
 skills=()
@@ -49,3 +76,4 @@ for skill in "${skills[@]}"; do
 done
 
 printf '\nInstalled %d skills to %s\n' "${#skills[@]}" "$destination"
+printf 'Note: these instruction packs are best used with Codex skill support. Other assistants may require manual references or imports.\n'
